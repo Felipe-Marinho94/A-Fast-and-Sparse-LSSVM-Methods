@@ -152,11 +152,7 @@ Example of training a model using **TCSMO-LSSVM**.
 ```python
 from models.tcsmolssvm import TCSMOLSSVM
 
-model = TCSMOLSSVM(
-    kernel='rbf',
-    gamma=10,
-    sigma=1.0
-)
+model = TCSMOLSSVM(kernel="rbf", sigma=1.0)
 
 model.fit(X_train, y_train)
 
@@ -164,11 +160,7 @@ predictions = model.predict(X_test)
 
 from models.scglssvm import SCGLSSVM
 
-model = SCGLSSVM(
-    kernel='rbf',
-    gamma=10,
-    sigma=1.0
-)
+model = SCGLSSVM(kernel="rbf", sigma=1.0)
 
 model.fit(X_train, y_train)
 

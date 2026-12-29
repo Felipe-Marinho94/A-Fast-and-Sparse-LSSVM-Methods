@@ -1,13 +1,12 @@
-'''Script para implementação de funções
- utilitárias para o modelo TCSMO_LSSVM'''
+"""Script para implementação de funções
+utilitárias para o modelo TCSMO_LSSVM"""
 
 import numpy as np
 import numpy.typing as nptype
 
 
-def FGWSS(gradient: nptype.NDArray[np.float64],
-          K: nptype.NDArray[np.float64]):
-    '''
+def FGWSS(gradient: nptype.NDArray[np.float64], K: nptype.NDArray[np.float64]):
+    """
     Interface do Método
     Ação: Visa selecionar os índices dos dois multiplicadores de
     Lagrange que serão atualizados, por meio da heurística do
@@ -19,20 +18,20 @@ def FGWSS(gradient: nptype.NDArray[np.float64],
 
     OUTPUT:
     os dois índices selecionados
-    '''
-        
-    #Primeiro índice
+    """
+
+    # Primeiro índice
     i = np.argmax(np.absolute(gradient))
 
-    #Segundo índice
+    # Segundo índice
     exception = i
     m = np.zeros(gradient.shape[0], dtype=bool)
     m[exception] = True
 
-    numerador = (gradient-gradient[i])**2
+    numerador = (gradient - gradient[i]) ** 2
     denominador = 2 * (K[i, i] * np.ones(K.shape[0]) + np.diag(K) - K[i, :] - K[:, i])
     denominador = np.where(np.abs(denominador) < 1e-10, np.inf, denominador)
-    quociente = np.ma.array(numerador/denominador, mask=m)
+    quociente = np.ma.array(numerador / denominador, mask=m)
     j = np.argmax(quociente)
 
     return (i, j)
