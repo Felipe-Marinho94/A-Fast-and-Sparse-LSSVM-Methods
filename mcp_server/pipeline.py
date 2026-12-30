@@ -189,9 +189,7 @@ def run_comparison(
     target_column: str,
     **train_kwargs,
 ) -> ComparisonReport:
-    """Benchmark: cada modelo em try/except ISOLADO — a falha de um
-    (ex.: o bug conhecido do FSLM) vira uma linha "erro: ..." sem
-    interromper os demais."""
+    """Benchmark: cada modelo em try/except ISOLADO."""
     model_names = models or sorted(papalegus.MODEL_REGISTRY)
     rows: list[ComparisonRow] = []
     n_samples = 0
